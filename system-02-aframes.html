@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYS-02: A-Frame NFT | Verdant Systems</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #1C1917; color: #E7E5E4; } /* Dark Mode for A-Frame */
+        .font-mono { font-family: 'Space Mono', monospace; }
+        
+        /* Blueprint Grid Background - Inverted for Dark Mode */
+        .blueprint-bg {
+            background-image: url('Images/Technical grid bg.png');
+            background-size: 100px 100px;
+            background-repeat: repeat;
+            /* Filter to invert grid if needed, or overlay dark */
+            position: relative;
+        }
+        .blueprint-bg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(28, 25, 23, 0.95);
+            z-index: -1;
+        }
+
+        /* Scanline Animation */
+        .scan-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: rgba(52, 211, 153, 0.5);
+            box-shadow: 0 0 10px rgba(52, 211, 153, 0.5);
+            animation: scan 4s linear infinite;
+            z-index: 10;
+            pointer-events: none;
+        }
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        .blink { animation: blinker 2s linear infinite; }
+        @keyframes blinker { 50% { opacity: 0; } }
+
+        /* Technical Borders */
+        .tech-border {
+            position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .tech-border::after {
+            content: '+';
+            position: absolute;
+            bottom: -6px;
+            right: -6px;
+            font-family: 'Space Mono', monospace;
+            color: #57534E;
+            background: #1C1917;
+            padding: 0 2px;
+        }
+    </style>
+</head>
+<body class="blueprint-bg min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="border-b border-white/10 bg-[#1C1917]/90 backdrop-blur-sm sticky top-0 z-50">
+        <div class="max-w-[1600px] mx-auto px-6 h-16 flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <div class="w-8 h-8 bg-white text-stone-900 rounded-full flex items-center justify-center group-hover:scale-90 transition-transform">
+                    <iconify-icon icon="solar:arrow-left-linear"></iconify-icon>
+                </div>
+                <span class="font-mono text-xs uppercase tracking-widest text-stone-400 group-hover:text-white">Return to Grid</span>
+            </a>
+            <div class="font-mono text-xs text-stone-600">SYS-02 // A_FRAME_NET</div>
+        </div>
+    </nav>
+
+    <main class="flex-1 max-w-[1600px] mx-auto w-full p-6 lg:p-12 mb-20 relative z-10">
+        
+        <!-- Blueprint Header -->
+        <header class="grid grid-cols-1 lg:grid-cols-12 gap-12 mb-16 border-b border-white/10 pb-12">
+            <div class="lg:col-span-8">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="px-2 py-1 bg-emerald-900/40 text-emerald-400 font-mono text-xs font-bold uppercase rounded-sm border border-emerald-900/60">
+                        ● Optimized
+                    </span>
+                    <span class="font-mono text-stone-600 text-xs">REVISION 2.1</span>
+                </div>
+                <h1 class="text-6xl lg:text-8xl font-medium tracking-tighter text-white mb-6">
+                    A-Frames
+                </h1>
+                <p class="text-xl text-stone-400 max-w-2xl font-light font-mono leading-relaxed border-l-2 border-emerald-700 pl-6">
+                    [ABSTRACT]: Nutrient Film Technique (NFT) system utilizing gravity flow channels. Triangular configuration maximizes solar exposure while minimizing footprint.
+                </p>
+            </div>
+            <div class="lg:col-span-4 flex flex-col justify-end items-end text-right">
+                <div class="font-mono text-6xl text-white/5 font-bold mb-2">02</div>
+                <div class="text-xs font-mono uppercase text-stone-600 tracking-widest">System Identifier</div>
+            </div>
+        </header>
+
+        <!-- Main Schematic View -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:h-[700px]">
+            
+            <!-- Left: Specifications -->
+            <div class="lg:col-span-3 flex flex-col gap-4">
+                <div class="tech-border bg-stone-900/50 p-6 h-full flex flex-col justify-between backdrop-blur-sm">
+                    <div>
+                        <h3 class="font-mono text-xs uppercase tracking-widest text-stone-500 mb-6 border-b border-white/5 pb-2">Technical Specs</h3>
+                        
+                        <div class="flex flex-col gap-8">
+                            <div class="group">
+                                <span class="block text-xs font-mono text-stone-500 mb-1 group-hover:text-emerald-400 transition-colors">FLOW RATE</span>
+                                <span class="text-3xl font-medium text-white">1-2</span>
+                                <span class="text-xs text-stone-500">Liters / min</span>
+                            </div>
+                            <div class="group">
+                                <span class="block text-xs font-mono text-stone-500 mb-1 group-hover:text-emerald-400 transition-colors">YIELD MULTIPLIER</span>
+                                <span class="text-3xl font-medium text-white">3x</span>
+                                <span class="text-xs text-stone-500">vs flat NFT</span>
+                            </div>
+                            <div class="group">
+                                <span class="block text-xs font-mono text-stone-500 mb-1 group-hover:text-emerald-400 transition-colors">CHANNEL LENGTH</span>
+                                <span class="text-3xl font-medium text-white">3-6</span>
+                                <span class="text-xs text-stone-500">meters (modular)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white/5 p-4 border border-white/5 rounded-lg mt-8">
+                        <div class="flex items-center gap-2 mb-2">
+                             <iconify-icon icon="solar:info-circle-linear" class="text-emerald-400"></iconify-icon>
+                             <span class="font-mono text-[10px] uppercase font-bold text-stone-400">Light Exposure</span>
+                        </div>
+                        <p class="text-xs text-stone-500 leading-relaxed font-mono">
+                            60° incline angle prevents upper canopy shading. Suitable for equatorial and temperate sun angles.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center: Visual (Wireframe) -->
+            <div class="lg:col-span-6 relative bg-stone-900/30 tech-border overflow-hidden group">
+                <!-- Grid Overlay on Image -->
+                <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.03)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.03)_1px,transparent_1px)] bg-[size:40px_40px] z-10 pointer-events-none"></div>
+                
+                <!-- The Wireframe Image -->
+                <img src="Images/A-frame wireframe.png" class="absolute inset-0 w-full h-full object-contain p-12 transition-transform duration-700 group-hover:scale-105 opacity-80" alt="A-Frame Schematic">
+                
+                <!-- Scanning Effect -->
+                <div class="scan-line"></div>
+
+                <!-- Annotations (Floating) -->
+                <div class="absolute top-1/3 right-1/4 z-20 flex items-center gap-2 flex-row-reverse group/point">
+                    <div class="w-3 h-3 bg-emerald-400 rounded-full blink shadow-[0_0_10px_rgba(52,211,153,0.5)]"></div>
+                    <div class="bg-white text-stone-900 text-[10px] font-mono px-2 py-1 rounded opacity-0 group-hover/point:opacity-100 transition-opacity">
+                        NFT Channel
+                    </div>
+                </div>
+
+                <div class="absolute bottom-6 left-6 z-20 font-mono text-[10px] text-stone-600">
+                    FIG 2.0: FRONT ELEVATION <br>
+                    SCALE: 1:30
+                </div>
+            </div>
+
+            <!-- Right: Component List -->
+            <div class="lg:col-span-3">
+                 <div class="tech-border bg-stone-900/50 p-6 h-full overflow-y-auto backdrop-blur-sm">
+                    <h3 class="font-mono text-xs uppercase tracking-widest text-stone-500 mb-6 border-b border-white/5 pb-2">Components</h3>
+                    
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3 border-b border-white/5 pb-4">
+                            <span class="font-mono text-xs text-emerald-500 pt-1">01</span>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white">UPVC Channels</h4>
+                                <p class="text-xs text-stone-500 mt-1">Food-safe square profile (100mm x 50mm) with removable lids.</p>
+                            </div>
+                        </li>
+                         <li class="flex items-start gap-3 border-b border-white/5 pb-4">
+                            <span class="font-mono text-xs text-emerald-500 pt-1">02</span>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white">Steel Frame</h4>
+                                <p class="text-xs text-stone-500 mt-1">Galvanized structural steel A-frame support structure.</p>
+                            </div>
+                        </li>
+                         <li class="flex items-start gap-3 border-b border-white/5 pb-4">
+                            <span class="font-mono text-xs text-emerald-500 pt-1">03</span>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white">Intake Manifold</h4>
+                                <p class="text-xs text-stone-500 mt-1">Pressure compensated micro-tubing for equal flow.</p>
+                            </div>
+                        </li>
+                         <li class="flex items-start gap-3">
+                            <span class="font-mono text-xs text-emerald-500 pt-1">04</span>
+                            <div>
+                                <h4 class="text-sm font-semibold text-white">Catchment Rail</h4>
+                                <p class="text-xs text-stone-500 mt-1">Gravity return gutter system to main tank.</p>
+                            </div>
+                        </li>
+                    </ul>
+
+                    <!-- Removed Download Button -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Description / Analysis -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 mt-16 border-t border-white/10 pt-16">
+            <div>
+                 <h2 class="text-2xl font-medium tracking-tight text-white mb-6">System Analysis</h2>
+                 <p class="text-stone-400 leading-relaxed mb-6">
+                     The A-Frame system addresses the issue of horizontal space in medium-to-large operations. By angling the grow channels, we increase the planting area by roughly 300% without increasing the footprint.
+                 </p>
+                 <p class="text-stone-400 leading-relaxed">
+                     This design uses the Nutrient Film Technique (NFT), where a shallow stream of water containing all dissolved nutrients recirculates past the bare roots of plants in a watertight gully (channel). A mat of roots develops in the gully, taking up oxygen from the air above the flow.
+                 </p>
+            </div>
+             <div class="font-mono text-xs text-stone-500 bg-white/5 p-8 rounded-lg border border-white/5">
+                <div class="mb-4 text-white font-bold">[IDEAL CROPS]</div>
+                <div class="grid grid-cols-2 gap-4">
+                    <ul class="list-disc pl-4 space-y-2">
+                        <li>Lettuce (Butterhead)</li>
+                        <li>Mustard Greens</li>
+                        <li>Arugula</li>
+                        <li>Bok Choy</li>
+                    </ul>
+                    <ul class="list-disc pl-4 space-y-2">
+                        <li>Mint</li>
+                        <li>Sage</li>
+                        <li>Watercress</li>
+                        <li>Small Kale</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="border-t border-white/5 bg-[#1C1917] py-12">
+        <div class="max-w-[1600px] mx-auto px-6 flex justify-between items-center text-xs font-mono text-stone-600">
+            <div>&copy; 2026 VERDANT SYSTEMS</div>
+            <div class="flex gap-6">
+                <a href="#" class="hover:text-white">PRIVACY</a>
+                <a href="#" class="hover:text-white">SPECS_SHEET_V2.PDF</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
